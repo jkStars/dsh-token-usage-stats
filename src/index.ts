@@ -465,6 +465,10 @@ export class TokenUsageStats extends Service {
         const removePage = webCtx.webServer.register({
           kind: 'exact',
           path: '/token-usage-stats',
+          // The dashboard is embedded in the GUI page and was always reachable
+          // on the loopback listener; WebServer now requires an explicit policy
+          // for routes that admit requests without a login peer.
+          auth: 'anonymous',
           handler: (req, res) => {
             if (req.method !== 'GET' && req.method !== 'HEAD') {
               res.writeHead(405)
@@ -485,6 +489,7 @@ export class TokenUsageStats extends Service {
         const removeApi = webCtx.webServer.register({
           kind: 'exact',
           path: '/api/token-usage-stats',
+          auth: 'anonymous',
           handler: async (req, res) => {
             if (req.method !== 'GET' && req.method !== 'HEAD') {
               res.writeHead(405)
@@ -529,6 +534,7 @@ export class TokenUsageStats extends Service {
         const removePricingApi = webCtx.webServer.register({
           kind: 'exact',
           path: '/api/token-usage-stats/pricing',
+          auth: 'anonymous',
           handler: (req, res) => {
             if (req.method === 'GET') {
               res.writeHead(200, {

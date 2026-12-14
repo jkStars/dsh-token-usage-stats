@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.16] - 2026-12-14
+
+### 🔧 适配 dsh 0.3.0-rc.2 (Compatibility with dsh 0.3.0-rc.2)
+- **兼容性声明**：新增 `engines.dsh: ^0.3.0-rc.2`；`peerDependencies` 的 `@deepseek-ai/dsh-*` 全部改为 `^0.3.0-rc.2`，`@deepseek-ai/cordis` → `^4.2.0`，`react` → `^19.3.1`；`devDependencies` 同步到运行时携带的 `0.3.0-rc.2` 系列、cordis 4.2.0、schemastery 3.20.0 与 `@types/react ~19.3`。旧声明 `^0.2.0-rc.2` 不覆盖 `0.3.0-rc.2`，宿主会以 `incompatible-version` 跳过整个 bundle。
+- **移除已下线的 invariant 子路径**：dsh 0.2.0-rc.2 起不再发布 `@deepseek-ai/dsh-invariants` 与 `<package>/invariant`，删除 `src/invariant.ts` 及 `./invariant` 导出。
+- **Web 路由显式授权策略**：dsh 0.2.2-rc.2 起 `webServer.register` 默认 `auth: 'required'`；`/token-usage-stats`、`/api/token-usage-stats`、`/api/token-usage-stats/pricing` 显式声明 `auth: 'anonymous'`，保持原本监听回环地址时的可访问性。
+- **React 19 客户端运行时**：`react/jsx-runtime` 不再内联 React 18 副本，改为 external，由宿主模块表提供的 React 19 渲染；组件类型改用 `@types/react` 19。
+- **验证**：在 dsh 0.3.0-rc.2 上 `pnpm run typecheck`、`pnpm run build` 通过；桌面 profile 中 bundle 0.3.16 已启用、`include:token-usage-stats` 为 active，`/token-usage-stats`、`/api/token-usage-stats`、`/api/token-usage-stats/pricing` 均返回 200，客户端 `sidebar.footer.action` 槽位占用 active。
+
+---
+
 ## [0.3.15] - 2026-10-06
 
 ### 🔧 适配 dsh 0.2.0-rc.2 (Install Compatibility with dsh 0.2.0-rc.2)

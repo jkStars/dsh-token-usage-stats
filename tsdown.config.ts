@@ -1,6 +1,6 @@
 /**
  * tsdown build for `dsh-token-usage-stats`: the Node host half (bundled into
- * lib/index.js + lib/invariant.js) and the browser client half (emitted as a
+ * lib/index.js) and the browser client half (emitted as a
  * module-table closure at lib/client.js). CSS Modules are compiled by
  * lightningcss and injected at factory execution, mirroring the harness's
  * client bundle format.
@@ -16,6 +16,8 @@ const ID = 'dsh-token-usage-stats'
 /** Module-table specifiers the host provides at runtime for the client half. */
 const CLIENT_EXTERNALS = new Set([
   'react',
+  'react/jsx-runtime',
+  'react/jsx-dev-runtime',
   'react-dom',
   'react-dom/client',
   '@deepseek-ai/cordis',
@@ -90,7 +92,7 @@ const cssModulePlugin = {
 export default [
   {
     name: ID,
-    entry: ['lib/types/index.js', 'lib/types/invariant.js'],
+    entry: ['lib/types/index.js'],
     outDir: 'lib',
     format: ['esm'],
     platform: 'node',
