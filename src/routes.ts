@@ -23,11 +23,13 @@ function finiteParam(value: string | null): number | undefined {
 export function parseTokenUsageStatsQuery(params: URLSearchParams): TokenUsageStatsQuery {
   const from = finiteParam(params.get('from'))
   const to = finiteParam(params.get('to'))
+  const sessionId = params.get('sessionId')
   const model = params.get('model')
   const granularity = params.get('granularity')
   return {
     ...(from === undefined ? {} : { from }),
     ...(to === undefined ? {} : { to }),
+    ...(sessionId === null || sessionId === '' ? {} : { sessionId }),
     ...(model === null || model === '' ? {} : { model }),
     ...(granularity === 'day' || granularity === 'hour' ? { granularity } : {}),
   }

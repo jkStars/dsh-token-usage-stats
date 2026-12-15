@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-usage-stats",
-  "version": "0.3.16",
+  "version": "0.3.18",
   "description": "DSH web plugin: cross-session token usage, request count, and optional cost analytics (ctx.tokenUsageStats), with a self-contained dashboard page and a sidebar footer entry.",
   "type": "module",
   "main": "lib/index.js",
@@ -65,8 +65,10 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.0",
     "@deepseek-ai/dsh-client-locale": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-session": "^0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-sidebar": "^0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.2",
     "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.2",
@@ -83,8 +85,10 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "4.2.0",
     "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2",
     "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
     "@deepseek-ai/dsh-host-webserver": "0.3.0-rc.2",

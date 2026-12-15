@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.18] - 2026-12-15
+
+### ✨ 对话输入框下方显示当前对话的累计花费 (Per-conversation cost pill in the composer dock)
+- 新增客户端槽位条目 `conversation.composer.dock` / id `token-usage-cost`：在「轮次·速度」「tokens·缓存命中」统计旁边显示当前对话的累计花费（如 `¥1.39`），每 10 秒刷新一次，悬停提示「当前对话累计花费」。
+- `TokenUsageStatsQuery` 新增 `sessionId` 过滤；`/api/token-usage-stats?sessionId=…` 只统计该会话的记录。金额沿用服务端 `_costFor`，按每条用量记录的时间匹配忙/闲时（含周末）单价。
+- 新增 `@deepseek-ai/dsh-client-ui-conversation`、`@deepseek-ai/dsh-client-ui-session` 两个 peer/dev 依赖，仅用于槽位与 `SessionStandardProps` 的类型声明。
+- 修复新增第二个 CSS Module 后两个样式表共用同一个 `data-plugin-css` 标签 id、后执行的模块把前者的 CSS 覆盖掉的问题：每个样式表改用带有文件名后缀的独立 tag id，并移除旧的共享标签。
+
+---
+
+## [0.3.17] - 2026-12-15
+
+### 🩹 修复 dsh 0.3.0-rc.2 下仪表盘弹窗变窄 (Restore the dashboard modal width)
+- dsh 0.2.2-rc.2 起，客户端样式改由 UI renderer 在挂载时写入 `document.head`，不再在模块工厂执行时注入。内置 `Modal` 的 `.dialog { width: min(380px, 100%) }` 因此排在插件 `.dialog { width: min(960px, 100%) }` 之后，同等特异性下把弹窗压回默认 380px 宽。
+- 将插件的宽度规则改为 `.dialog.dialog`（特异性 0,2,0）以压过内置规则，不再依赖样式表顺序。
+- 样式注入不再「已有 `<style>` 就跳过」：客户端模块被热替换后，工厂再次执行会更新已有 `<style>` 的 `textContent`，无需整页刷新即可拿到新 CSS。
+
+---
+
 ## [0.3.16] - 2026-12-14
 
 ### 🔧 适配 dsh 0.3.0-rc.2 (Compatibility with dsh 0.3.0-rc.2)

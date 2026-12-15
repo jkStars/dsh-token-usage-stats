@@ -5,8 +5,10 @@
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { TokenUsageStatsAction } from './TokenUsageStatsAction.tsx'
+import { TokenUsageCostPill } from './TokenUsageCostPill.tsx'
 import { en, NS, zh, type UsageStatsKey } from './locales.ts'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
@@ -35,5 +37,14 @@ export function apply(ctx: ClientContext): void {
       order: 10,
       locale: NS,
     }, TokenUsageStatsAction),
+  )
+  ctx.slots.inject(
+    'conversation.composer.dock',
+    () => ctx.slots.register({
+      name: 'conversation.composer.dock',
+      id: 'token-usage-cost',
+      order: 2,
+      locale: NS,
+    }, TokenUsageCostPill),
   )
 }

@@ -4,6 +4,16 @@
 
 DSH web plugin: cross-session token usage, request count, and optional cost analytics (`ctx.tokenUsageStats`), with a self-contained dashboard page at `/token-usage-stats` (JSON feed at `/api/token-usage-stats`) and a sidebar footer entry opening the dashboard in an in-page modal.
 
+## ✨ New in 0.3.18
+
+The session statistics row below the composer now shows the **cumulative cost of the current conversation**, between the token/cache-hit reading and the context-usage percentage:
+
+`11 轮 336 步 · 273 tok/s | 96.6M tok · 缓存命中 99.6% | ¥3.08 | 45%`
+
+The amount prices each usage record by its own Beijing time (peak/off-peak tiers; weekends are always off-peak), refreshes every 10 seconds, and follows the conversation you switch to. Hover for the tooltip; a model without configured pricing shows "Unpriced".
+
+![Current conversation cost in the composer dock](https://raw.githubusercontent.com/jkStars/dsh-token-usage-stats/main/docs/images/cost-pill.png)
+
 ## Screenshots
 
 **Sidebar footer entry — click 「用量统计」 to open the dashboard**
@@ -27,7 +37,7 @@ DSH web plugin: cross-session token usage, request count, and optional cost anal
 ## Install
 
 ```sh
-dsh plugin --profile web add dsh-token-usage-stats@0.3.16
+dsh plugin --profile web add dsh-token-usage-stats@0.3.18
 ```
 
 The package's `cordis.patch.yml` inserts the plugin row; the browser half loads from the `dsh.client` manifest. Restart the host (or reload the GUI) after installing.
@@ -40,7 +50,9 @@ dsh plugin --profile web add dsh-token-usage-stats@latest
 
 ## Usage
 
-Open the dashboard from the sidebar footer entry, or browse directly to `http://<host>:<port>/token-usage-stats`. The page defaults to today's hourly view and offers today / 3-day / 7-day / 30-day / all ranges, where the 7-day, 30-day, and all ranges show the daily view (the all-range view automatically downsamples to weekly or monthly intervals over longer spans to keep the charts readable and uncluttered). It auto-refreshes every 10 seconds. Cost figures appear only when model pricing is configured.
+Open the dashboard from the sidebar footer entry, or browse directly to `http://<host>:<port>/token-usage-stats`.
+
+The statistics row below the composer shows the current conversation's cumulative cost (for example `¥1.39`, priced by each usage record's time against the peak/off-peak and weekend rules) and refreshes every 10 seconds. The page defaults to today's hourly view and offers today / 3-day / 7-day / 30-day / all ranges, where the 7-day, 30-day, and all ranges show the daily view (the all-range view automatically downsamples to weekly or monthly intervals over longer spans to keep the charts readable and uncluttered). It auto-refreshes every 10 seconds. Cost figures appear only when model pricing is configured.
 
 ## Config
 

@@ -624,14 +624,18 @@ export class TokenUsageStats extends Service {
   snapshot(query: TokenUsageStatsQuery = {}): TokenUsageStatsSnapshot {
     const from = query.from
     const to = query.to
+    const sessionId = query.sessionId
     const model = query.model
     const granularity = query.granularity ?? 'hour'
     const inRange = (time: number): boolean =>
       (from === undefined || time >= from) && (to === undefined || time <= to)
     const matches = (value: string): boolean => model === undefined || value === model
+    const inSession = (id: SessionId): boolean => sessionId === undefined || String(id) === sessionId
 
-    const usageRecords = this.usageRecords.filter(record => inRange(record.time) && matches(record.model))
-    const requestRecords = this.requestRecords.filter(record => inRange(record.time) && matches(record.model))
+    const usageRecords = this.usageRecords.filter(record =>
+      inRange(record.time) && inSession(record.sessionId) && matches(record.model))
+    const requestRecords = this.requestRecords.filter(record =>
+      inRange(record.time) && inSession(record.sessionId) && matches(record.model))
 
     return deepFreeze({
       ...(this.config.currency === undefined ? {} : { currency: this.config.currency }),

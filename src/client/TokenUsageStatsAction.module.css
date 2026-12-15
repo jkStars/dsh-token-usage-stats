@@ -46,8 +46,11 @@
   border-radius: 50%;
 }
 
-/* Modal chrome: the dashboard needs a wider card than the default 380px. */
-.dialog {
+/* Modal chrome: the dashboard needs a wider card than the default 380px.
+   The primitives stylesheet is installed by the UI renderer into document.head
+   after this module's own <style> tag, so its single-class `.dialog` width
+   wins ties. Repeating the class out-specifies it. */
+.dialog.dialog {
   width: min(960px, 100%);
 }
 

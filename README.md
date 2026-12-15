@@ -4,6 +4,16 @@
 
 DSH Web 插件：跨会话的 Token 用量、请求次数与可选成本统计（`ctx.tokenUsageStats`），自带独立仪表盘页面（`/token-usage-stats`，JSON 数据源 `/api/token-usage-stats`）以及侧边栏底部入口（页内模态框打开仪表盘）。
 
+## ✨ 新功能（0.3.18）
+
+输入框下方的会话统计行现在会显示**当前对话的累计花费**，就在「tokens · 缓存命中」和上下文占用百分比之间，形如：
+
+`11 轮 336 步 · 273 tok/s | 96.6M tok · 缓存命中 99.6% | ¥3.08 | 45%`
+
+金额按每条用量记录的北京时间匹配高峰/闲时单价（周末全天闲时），每 10 秒自动刷新，切换对话会跟随显示该对话自己的花费；鼠标悬停提示「当前对话累计花费」，模型未配置定价时显示「未定价」。
+
+![输入框底部显示当前对话花费](https://raw.githubusercontent.com/jkStars/dsh-token-usage-stats/main/docs/images/cost-pill.png)
+
 ## 截图
 
 **侧边栏底部入口 — 点击「用量统计」打开仪表盘**
@@ -27,7 +37,7 @@ DSH Web 插件：跨会话的 Token 用量、请求次数与可选成本统计�
 ## 安装
 
 ```sh
-dsh plugin --profile web add dsh-token-usage-stats@0.3.16
+dsh plugin --profile web add dsh-token-usage-stats@0.3.18
 ```
 
 插件的 `cordis.patch.yml` 会插入插件行；浏览器半区通过 `dsh.client` 清单自动加载。安装后重启宿主（或刷新 GUI）。
@@ -41,6 +51,8 @@ dsh plugin --profile web add dsh-token-usage-stats@latest
 ## 使用
 
 从侧边栏底部入口打开仪表盘，或直接访问 `http://<host>:<port>/token-usage-stats`。
+
+输入框下方的统计行会显示当前对话的累计花费（如 `¥1.39`，按每条用量记录的时间匹配忙/闲时与周末价格），每 10 秒刷新一次。
 
 页面默认显示「今天」的按小时视图，可切换 今天 / 近 3 天 / 近 7 天 / 近 30 天 / 全部 范围，其中「近 7 天」、「近 30 天」和「全部」显示按天视图（「全部」在跨度较长时会自动按自然周或自然月折叠展示，确保图表清晰不拥挤）。每 10 秒自动刷新一次。仅当配置了模型定价时才显示成本金额。
 

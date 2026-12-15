@@ -149,6 +149,8 @@ export interface TokenUsageStatsQuery {
   readonly from?: number
   /** Inclusive upper bound (Unix epoch ms). */
   readonly to?: number
+  /** Restrict to one session id. */
+  readonly sessionId?: string
   /** Restrict to one model id. */
   readonly model?: string
   /** Series bucket size; defaults to `'hour'`. */
